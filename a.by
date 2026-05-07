@@ -1,0 +1,32 @@
+from flask import Flask
+from flask_cors import CORS # Thư viện này giúp HTML nói chuyện được với Python
+from pygame import mixer
+import os
+
+# Khởi tạo chương trình
+app = Flask(__name__)
+CORS(app) 
+
+# Khởi tạo bộ phát nhạc
+mixer.init()
+
+@app.route('/play')
+def play_music():
+    try:
+        # Tên file âm thanh của bạn
+        file_name = "chet.mp3"
+        
+        # Kiểm tra xem file có nằm đúng chỗ không
+        if os.path.exists(file_name):
+            mixer.music.load(file_name)
+            mixer.music.play()
+            return "Đã phát nhạc!", 200
+        else:
+            return "Không tìm thấy file!", 404
+    except Exception as e:
+        return str(e), 500
+
+if __name__ == '__main__':
+    print("Máy chủ Python đang bật và đợi bạn bấm nút...")
+    # Chạy máy chủ ở cổng 5000
+    app.run(host='0.0.0.0', port=5000)
