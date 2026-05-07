@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nút Bấm Phát Âm Thanh</title>
+    <style>
+        /* Đoạn này giúp cái nút nằm chính giữa màn hình cho đẹp nè */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff9e6; /* Màu nền vàng nhạt */
+            margin: 0;
+            font-family: sans-serif;
+        }
+        h1 { color: #ff8c00; font-size: 1.5rem; text-align: center; }
+        button {
+            padding: 25px 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #ff4500; /* Nút màu cam đỏ */
+            color: white;
+            border: 5px solid #ffd700;
+            border-radius: 50px;
+            box-shadow: 0 8px #999;
+        }
+        button:active {
+            background-color: #e63e00;
+            box-shadow: 0 4px #666;
+            transform: translateY(4px);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Bé nhấn vào nút để nghe âm thanh nhé!</h1>
+    
+    <button onclick="playAudio()">PHÁT ÂM THANH</button>
+    
+    <p>(Lưu ý: Bạn cần chạy file Python trước khi bấm nút này)</p>
+
+    <script>
+        function playAudio() {
+            // Lệnh này để gọi đến "anh" Python bảo "hát đi"
+            fetch('http://127.0.0.1:5000/play')
+                .then(response => {
+                    if(response.ok) {
+                        console.log("Đang phát âm thanh...");
+                    } else {
+                        alert("Không tìm thấy file chet.mp3!");
+                    }
+                })
+                .catch(error => {
+                    alert("Lỗi: Bạn chưa bật máy chủ Python rồi!");
+                });
+        }
+    </script>
+</body>
+</html>
